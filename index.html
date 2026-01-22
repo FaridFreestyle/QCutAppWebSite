@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Q-Cut - Solution complète de gestion de files d'attente pour salons de coiffure. Application client et professionnelle.">
+    <title>Q-Cut - Gestion intelligente de files d'attente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-white: #ffffff;
+            --off-white: #fafafa;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e5e7eb;
+            --dark-gray: #1f2937;
+            --black: #000000;
+            
+            /* Accent colors */
+            --blue: #3b82f6;
+            --purple: #a855f7;
+            --cyan: #06b6d4;
+            --green: #10b981;
+            --orange: #f97316;
+            --red: #ef4444;
+            --pink: #ec4899;
+            --yellow: #fbbf24;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary-white);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--black);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--black);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            min-height: 95vh;
+            background: var(--primary-white);
+            color: var(--dark-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--blue) 0%, transparent 70%);
+            opacity: 0.08;
+            top: -300px;
+            right: -200px;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+            opacity: 0.08;
+            bottom: -200px;
+            left: -150px;
+            animation: pulse 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.08; }
+            50% { transform: scale(1.1); opacity: 0.12; }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.375rem;
+            color: var(--dark-gray);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            opacity: 0.85;
+        }
+
+        /* App Selector */
+        .app-selector {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .app-selector-btn {
+            flex: 1;
+            max-width: 300px;
+            background: var(--light-gray);
+            border: 3px solid transparent;
+            padding: 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .app-selector-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            background: var(--primary-white);
+        }
+
+        .app-selector-btn.active {
+            background: var(--primary-white);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .app-selector-btn.active.client {
+            border-color: var(--blue);
+        }
+
+        .app-selector-btn.active.pro {
+            border-color: var(--orange);
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .app-selector-btn .app-icon {
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+        }
+
+        .app-selector-btn.pro .app-icon {
+            background: linear-gradient(135deg, var(--orange), var(--red));
+        }
+
+        .app-selector-btn h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .app-selector-btn.active h3 {
+            color: var(--black);
+        }
+
+        .app-selector-btn p {
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+            opacity: 0.7;
+        }
+
+        .app-selector-btn.active p {
+            color: var(--dark-gray);
+            opacity: 0.85;
+        }
+
+        /* App Content Sections */
+        .app-content {
+            display: none;
+        }
+
+        .app-content.active {
+            display: block;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: var(--off-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: var(--dark-gray);
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--primary-white);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            border-color: var(--blue);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 1.5rem;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-icon.blue { background: linear-gradient(135deg, var(--blue), var(--cyan)); }
+        .feature-icon.purple { background: linear-gradient(135deg, var(--purple), var(--pink)); }
+        .feature-icon.orange { background: linear-gradient(135deg, var(--orange), var(--red)); }
+        .feature-icon.green { background: linear-gradient(135deg, var(--green), var(--cyan)); }
+        .feature-icon.yellow { background: linear-gradient(135deg, var(--yellow), var(--orange)); }
+        .feature-icon.red { background: linear-gradient(135deg, var(--red), var(--pink)); }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .feature-card p {
+            color: var(--dark-gray);
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 6rem 2rem;
+            background: var(--primary-white);
+        }
+
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+            align-items: flex-start;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            left: 37px;
+            top: 85px;
+            width: 3px;
+            height: calc(100% + 30px);
+            background: linear-gradient(180deg, var(--blue), var(--purple));
+        }
+
+        .step:last-child::before {
+            display: none;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 75px;
+            height: 75px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .step.pro .step-number {
+            background: linear-gradient(135deg, var(--orange), var(--red));
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 0.5rem;
+        }
+
+        .step-content h3 {
+            font-size: 1.875rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .step-content p {
+            font-size: 1.125rem;
+            color: var(--dark-gray);
+            line-height: 1.8;
+            opacity: 0.85;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
+            color: var(--dark-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefits::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--cyan) 0%, transparent 70%);
+            opacity: 0.15;
+            top: -200px;
+            left: -150px;
+        }
+
+        .benefits .section-header h2 {
+            color: var(--black);
+        }
+
+        .benefits .section-header p {
+            color: var(--dark-gray);
+            opacity: 0.85;
+        }
+
+        .benefits-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .benefit-card {
+            background: var(--primary-white);
+            padding: 2.5rem;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--blue);
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.2);
+        }
+
+        .benefit-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .benefit-card p {
+            color: var(--dark-gray);
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+
+        /* Download Section */
+        .download {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .download h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .download p {
+            font-size: 1.375rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .download-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .download-card {
+            background: var(--primary-white);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .download-card h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .store-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .store-button {
+            background: var(--black);
+            color: var(--primary-white);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .store-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .store-icon {
+            font-size: 2rem;
+        }
+
+        .store-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .store-info small {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            display: block;
+        }
+
+        .store-info strong {
+            font-size: 1rem;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--primary-white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--medium-gray);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.25rem;
+        }
+
+        .social-link:hover {
+            background: var(--blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 90px);
+                background: var(--primary-white);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .app-selector {
+                flex-direction: column;
+            }
+
+            .app-selector-btn {
+                max-width: 100%;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .step::before {
+                left: 37px;
+                top: 75px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">✂️</div>
+                Q-Cut
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Fonctionnalités</a></li>
+                <li><a href="#how-it-works">Comment ça marche</a></li>
+                <li><a href="#benefits">Avantages</a></li>
+                <li><a href="#download">Télécharger</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">Solution complète</div>
+                <h1>Gestion intelligente de files d'attente</h1>
+                <p>La solution tout-en-un pour révolutionner l'expérience au salon de coiffure. Pour les clients et les professionnels.</p>
+            </div>
+
+            <!-- App Selector -->
+            <div class="app-selector">
+                <button class="app-selector-btn client active" data-app="client">
+                    <div class="app-icon">📱</div>
+                    <h3>QCut</h3>
+                    <p>Application Client</p>
+                </button>
+                <button class="app-selector-btn pro" data-app="pro">
+                    <div class="app-icon">💼</div>
+                    <h3>QCut Pro</h3>
+                    <p>Application Professionnelle</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client App Content -->
+    <div class="app-content active" id="client-content">
+        <!-- Features Section - Client -->
+        <section class="features" id="features">
+            <div class="section-header">
+                <h2>Pour les Clients</h2>
+                <p>Toutes les fonctionnalités pour simplifier votre visite au salon</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon purple">👤</div>
+                    <h3>Choisissez votre coiffeur</h3>
+                    <p>Sélectionnez le professionnel avec qui vous souhaitez prendre rendez-vous selon vos préférences et disponibilités.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon orange">🎫</div>
+                    <h3>Ticket virtuel</h3>
+                    <p>Obtenez instantanément votre ticket de file d'attente, plus besoin d'attendre inconfortablement sur place.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon green">🔔</div>
+                    <h3>Notifications en temps réel</h3>
+                    <p>Recevez des alertes quand votre tour approche pour ne jamais manquer votre rendez-vous.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works - Client -->
+        <section class="how-it-works" id="how-it-works">
+            <div class="section-header">
+                <h2>Comment ça marche ?</h2>
+                <p>Quatre étapes simples pour une expérience optimale</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Rejoignez votre salon</h3>
+                        <p>Accédez rapidement à votre salon habituel et profitez de la prise de ticket en toute simplicité.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Choisissez votre coiffeur</h3>
+                        <p>Sélectionnez le professionnel avec qui vous voulez prendre un ticket</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Prenez votre ticket</h3>
+                        <p>Obtenez instantanément votre place dans la file d'attente du coiffeur choisi avec un simple clic.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Suivez en temps réel</h3>
+                        <p>Consultez votre position et soyez notifié quand votre tour approche.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits - Client -->
+        <section class="benefits" id="benefits">
+            <div class="section-header">
+                <h2>Vos avantages</h2>
+                <p>Pourquoi choisir Q-Cut pour vos visites au salon</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon blue">⏱️</div>
+                    <h3>Gagnez du temps</h3>
+                    <p>Ne perdez plus votre temps à attendre sur place au salon. Gérez votre temps efficacement et arrivez au bon moment.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon purple">🧠</div>
+                    <h3>Réduisez le stress</h3>
+                    <p>Attendez confortablement où vous voulez jusqu'à votre tour. Plus de stress lié aux longues files d'attente.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon green">📱</div>
+                    <h3>Simple et intuitif</h3>
+                    <p>Interface facile à utiliser, pour tous les âges. Prenez votre ticket en quelques secondes seulement.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pro App Content -->
+    <div class="app-content" id="pro-content">
+        <!-- Features Section - Pro -->
+        <section class="features">
+            <div class="section-header">
+                <h2>Pour les Professionnels</h2>
+                <p>Tous les outils pour gérer efficacement votre salon</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon orange">📋</div>
+                    <h3>Gestion des files</h3>
+                    <p>Gérez toutes vos files d'attente en temps réel avec une interface claire et intuitive pour chaque coiffeur.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon blue">👥</div>
+                    <h3>Gestion d'équipe</h3>
+                    <p>Ajoutez et gérez tous les membres de votre équipe avec leurs spécialités et leurs disponibilités.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon purple">📊</div>
+                    <h3>Statistiques avancées</h3>
+                    <p>Analysez les performances de votre salon avec des statistiques détaillées et des rapports personnalisés.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon green">✅</div>
+                    <h3>Validation instantanée</h3>
+                    <p>Validez ou annulez les tickets en un clic et gérez le flux de clients de manière optimale.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon red">🔔</div>
+                    <h3>Notifications push</h3>
+                    <p>Envoyez des notifications automatiques aux clients pour les informer de leur progression dans la file.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon yellow">📅</div>
+                    <h3>Planning intelligent</h3>
+                    <p>Visualisez et optimisez le planning de votre salon pour maximiser votre efficacité quotidienne.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works - Pro -->
+        <section class="how-it-works">
+            <div class="section-header">
+                <h2>Comment ça marche ?</h2>
+                <p>Configuration simple pour une gestion optimale</p>
+            </div>
+            <div class="steps-container">
+                <div class="step pro">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Créez votre salon</h3>
+                        <p>Inscrivez votre salon sur Q-Cut Pro avec toutes les informations nécessaires : adresse, horaires, services proposés.</p>
+                    </div>
+                </div>
+                <div class="step pro">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Ajoutez votre équipe</h3>
+                        <p>Enregistrez tous les membres de votre équipe avec leurs profils, spécialités et photos pour que les clients puissent les choisir.</p>
+                    </div>
+                </div>
+                <div class="step pro">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Gérez les files d'attente</h3>
+                        <p>Recevez les demandes de tickets des clients et gérez-les en temps réel depuis votre tableau de bord intuitif.</p>
+                    </div>
+                </div>
+                <div class="step pro">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Analysez vos performances</h3>
+                        <p>Consultez les statistiques détaillées de votre salon pour améliorer continuellement votre service et votre rentabilité.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits - Pro -->
+        <section class="benefits">
+            <div class="section-header">
+                <h2>Avantages pour votre salon</h2>
+                <p>Pourquoi les professionnels choisissent Q-Cut Pro</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon orange">📈</div>
+                    <h3>Augmentez votre efficacité</h3>
+                    <p>Optimisez le flux de clients dans votre salon et réduisez les temps morts pour maximiser votre chiffre d'affaires.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon purple">😊</div>
+                    <h3>Améliorez la satisfaction</h3>
+                    <p>Offrez une meilleure expérience à vos clients en réduisant leur temps d'attente et leur stress.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon blue">💡</div>
+                    <h3>Modernisez votre salon</h3>
+                    <p>Démarquez-vous de la concurrence avec une solution technologique innovante et professionnelle.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Download Section -->
+    <section class="download" id="download">
+        <h2>Téléchargez Q-Cut</h2>
+        <p>Disponible gratuitement sur iOS et Android</p>
+        <div class="download-grid">
+            <div class="download-card">
+                <h3>Q-Cut Client</h3>
+                <div class="store-buttons">
+                    <a href="#" class="store-button">
+                        <span class="store-icon">🍎</span>
+                        <div class="store-info">
+                            <small>Télécharger sur</small>
+                            <strong>App Store</strong>
+                        </div>
+                    </a>
+                    <a href="#" class="store-button">
+                        <span class="store-icon">📱</span>
+                        <div class="store-info">
+                            <small>Disponible sur</small>
+                            <strong>Google Play</strong>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="download-card">
+                <h3>Q-Cut Pro</h3>
+                <div class="store-buttons">
+                    <a href="#" class="store-button">
+                        <span class="store-icon">🍎</span>
+                        <div class="store-info">
+                            <small>Télécharger sur</small>
+                            <strong>App Store</strong>
+                        </div>
+                    </a>
+                    <a href="#" class="store-button">
+                        <span class="store-icon">📱</span>
+                        <div class="store-info">
+                            <small>Disponible sur</small>
+                            <strong>Google Play</strong>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Q-Cut</h3>
+                <p>La solution complète pour révolutionner l'expérience au salon de coiffure.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">💼</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Applications</h3>
+                <a href="#client-content">Q-Cut Client</a>
+                <a href="#pro-content">Q-Cut Pro</a>
+                <a href="#features">Fonctionnalités</a>
+                <a href="#download">Télécharger</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="mailto:support@qcut.com">support@qcut.com</a>
+                <a href="mailto:pro@qcut.com">pro@qcut.com</a>
+                <a href="#">Centre d'aide</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h3>Légal</h3>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">Mentions légales</a>
+                <a href="#">CGV</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Q-Cut. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.12)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // App Selector
+        const appSelectorBtns = document.querySelectorAll('.app-selector-btn');
+        const clientContent = document.getElementById('client-content');
+        const proContent = document.getElementById('pro-content');
+
+        appSelectorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const appType = btn.getAttribute('data-app');
+                
+                // Remove active class from all buttons
+                appSelectorBtns.forEach(b => b.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show/hide content
+                if (appType === 'client') {
+                    clientContent.classList.add('active');
+                    proContent.classList.remove('active');
+                } else {
+                    proContent.classList.add('active');
+                    clientContent.classList.remove('active');
+                }
+                
+                // Smooth scroll to features
+                setTimeout(() => {
+                    document.querySelector('#features').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 100);
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 100;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.feature-card, .step, .benefit-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
